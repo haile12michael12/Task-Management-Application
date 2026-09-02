@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 import { useTheme } from '@/hooks/use-theme';
 import { GradientCardCompact as MainMenusCompactCard } from '@/components';
 import { BarChart3, TrendingUp, TrendingDown, RotateCcw } from 'lucide-react';
-import { cn } from '@/utils/cn';
+import { cn } from '@/lib/utils';
 
 interface SpendingDataPoint {
   name: string;

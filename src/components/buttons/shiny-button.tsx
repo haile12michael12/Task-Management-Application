@@ -1,6 +1,5 @@
 "use client";
-import { cn } from "../../utils/cn";
-import { motion } from "framer-motion";
+import { cn } from "@/lib/utils";
 import type { HTMLAttributes, ReactNode } from "react";
 
 export const ShinyRotatingBorderButton = ({

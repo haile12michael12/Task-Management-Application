@@ -1,8 +1,7 @@
 "use client";
 
-import type { ReactNode } from "react";
-import { cn } from "@/utils/cn";
-import { useMouse } from "@/cuicui/hooks/use-mouse";
+import { cn } from "@/lib/utils";
+import { useMouse } from "@/hooks/useMouse";
 
 interface CompactCardProps {
   header: ReactNode;

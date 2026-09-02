@@ -6,7 +6,7 @@ import { useCategories } from "@/hooks/useCategories";
 import { useCurrency } from "@/hooks/useCurrency";
 import { useTheme } from "@/hooks/use-theme";
 import { exportCategoriesToExcelWithStyle } from "@/utils/exportToExcel";
-import { cn } from "@/utils/cn";
+import { cn } from "@/lib/utils";
 import { exportCategoriesToPDF } from "@/utils/exportCategoriesToPdf";
 
 ChartJS.register(ArcElement, Tooltip, Legend);

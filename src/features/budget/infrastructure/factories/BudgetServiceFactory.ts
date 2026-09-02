@@ -1,12 +1,12 @@
-import { BudgetRepositoryImpl } from '../domain/repositories/BudgetRepositoryImpl';
+import { BudgetRepositoryImpl } from '../../domain/repositories/BudgetRepositoryImpl';
 import { 
   GetBudgetCategoriesUseCaseImpl, 
   AddBudgetCategoryUseCaseImpl, 
   UpdateBudgetCategoryUseCaseImpl,
   DeleteBudgetCategoryUseCaseImpl,
   AddBudgetSubcategoryUseCaseImpl
-} from '../application/usecases/BudgetUseCases';
-import { BudgetService } from '../application/services/BudgetService';
+} from '../../application/usecases/BudgetUseCases';
+import { BudgetService } from '../../application/services/BudgetService';
 
 export class BudgetServiceFactory {
   static createBudgetService(): BudgetService {

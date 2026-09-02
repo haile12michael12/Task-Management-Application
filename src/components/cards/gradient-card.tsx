@@ -1,8 +1,8 @@
 "use client";
 import { ArrowUpRightIcon, X } from "lucide-react";
 import type { ReactNode } from "react";
-import { useMouse } from "@/cuicui/hooks/use-mouse";
-import { cn } from "@/utils/cn";
+import { useMouse } from "@/hooks/useMouse";
+import { cn } from "@/lib/utils";
 import { BeforeEffectButton } from "@/components";
 
 export const MainMenusGradientCard = ({

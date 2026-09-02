@@ -21,7 +21,7 @@ import {
 } from 'lucide-react';
 import { useTheme } from '@/hooks/use-theme';
 import { Button } from '@/components/ui/button';
-import { cn } from '@/utils/cn';
+import { cn } from '@/lib/utils';
 import LanguageSelector from './LanguageSelector';
 import { useTranslation } from 'react-i18next';
 
@@ -191,11 +191,14 @@ const AdvancedNavbar: React.FC<{ variant?: NavbarVariant }> = ({ variant = 'adva
               variant="ghost"
               size="icon"
               className="relative"
+              asChild
             >
-              <Bell className="h-5 w-5" />
-              <span className="absolute -top-1 -right-1 h-4 w-4 rounded-full bg-destructive text-xs text-destructive-foreground flex items-center justify-center">
-                3
-              </span>
+              <Link to="/notifications">
+                <Bell className="h-5 w-5" />
+                <span className="absolute -top-1 -right-1 h-4 w-4 rounded-full bg-destructive text-xs text-destructive-foreground flex items-center justify-center">
+                  3
+                </span>
+              </Link>
             </Button>
 
             {/* User Menu */}

@@ -1,8 +1,8 @@
 import { DashboardLayout } from "@/components/layout/DashboardLayout";
 import { StatCard, RecentTransactions, SpendingChart, MonthlyTrend, BudgetProgress, AccountsOverview } from "@/features/dashboard";
 import { ThreeDChart, InteractiveSpendingChart } from "@/components";
-import { useCategories } from "../../../hooks/useCategories";
-import { useAIInsights } from "../../../hooks/useAIInsights";
+import { useCategories } from "@/hooks/useCategories";
+import { useAIInsights } from "@/hooks/useAIInsights";
 import { 
   Wallet, 
   TrendingUp, 

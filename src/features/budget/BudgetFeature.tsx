@@ -1,7 +1,6 @@
 import React from 'react';
 import { useBudget } from './hooks/useBudget';
-import BudgetWithTransactions from './BudgetWithTransactions';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/shared/components/ui/card';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 
 const BudgetFeature: React.FC = () => {
   const { budgetData, loading, error, updateBudget, addExpense } = useBudget();

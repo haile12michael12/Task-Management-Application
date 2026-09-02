@@ -1,6 +1,6 @@
 "use client";
 
-import { cn } from "../../utils/cn";
+import { cn } from "@/lib/utils";
 import { motion, type Transition } from "framer-motion";
 import type { CSSProperties, ReactNode } from "react";
 

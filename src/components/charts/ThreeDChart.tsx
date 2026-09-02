@@ -1,6 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import { useTheme } from '@/hooks/use-theme';
-import { GradientCardCompact as MainMenusCompactCard } from '@/components';
+import { MainMenusCompactCard } from '../cards/gradient-card-compact';
 import { cn } from '@/lib/utils';
 
 interface ThreeDChartProps {

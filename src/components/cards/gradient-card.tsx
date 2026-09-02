@@ -3,7 +3,7 @@ import { ArrowUpRightIcon, X } from "lucide-react";
 import type { ReactNode } from "react";
 import { useMouse } from "@/hooks/useMouse";
 import { cn } from "@/lib/utils";
-import { BeforeEffectButton } from "@/components";
+import BeforeEffectButton from "../buttons/BeforeEffectButton";
 
 export const MainMenusGradientCard = ({
   title,

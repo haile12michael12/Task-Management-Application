@@ -1,7 +1,10 @@
 import "chart.js/auto";
 import { useState } from "react";
 import { DashboardLayout } from "@/components/layout/DashboardLayout";
-import { RightPane, LeftPane, BudgetAppHeaderCard, ModernSimpleInput } from "@/components";
+import RightPane from "@/components/general/right-pane";
+import LeftPane from "@/components/general/left-pane";
+import BudgetAppHeaderCard from "@/components/cards/BudgetAppHeaderCard";
+import { ModernSimpleInput } from "@/components/inputs/ModernSimpleInput";
 import { useCategories } from "@/hooks/useCategories";
 import { useCurrency } from "@/hooks/useCurrency";
 import { useTheme } from "@/hooks/use-theme";

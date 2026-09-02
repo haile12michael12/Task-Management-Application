@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 import { useTheme } from '@/hooks/use-theme';
-import { GradientCardCompact as MainMenusCompactCard } from '@/components';
+import { MainMenusCompactCard } from '../cards/gradient-card-compact';
 import { BarChart3, TrendingUp, TrendingDown, RotateCcw } from 'lucide-react';
 import { cn } from '@/lib/utils';
 

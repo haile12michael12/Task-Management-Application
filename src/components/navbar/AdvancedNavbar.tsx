@@ -58,10 +58,10 @@ const AdvancedNavbar: React.FC<{ variant?: NavbarVariant }> = ({ variant = 'adva
   ];
 
   const productItems = [
-    { name: 'Budget Tracker', to: '/', description: 'Track your expenses' },
-    { name: 'Investment Analyzer', to: '/investments', description: 'Analyze your investments' },
-    { name: 'Tax Calculator', to: '/tax', description: 'Calculate taxes efficiently' },
-    { name: 'Financial Reports', to: '/reports', description: 'Generate financial reports' },
+    { name: 'Budget Tracker', to: '/budgets', description: 'Track your expenses and budgets' },
+    { name: 'Transaction Parser', to: '/transactions', description: 'Import and analyze transactions' },
+    { name: 'Statement Import', to: '/import', description: 'Upload PDF & CSV statements' },
+    { name: 'Financial Reports', to: '/reports', description: 'Generate financial reports & exports' },
   ];
 
   const Container: React.ElementType = variant === 'advanced' ? 'header' : 'nav';

@@ -1,4 +1,4 @@
-import { Chart as ChartJS, ArcElement, Tooltip, Legend } from "chart.js";
+import "chart.js/auto";
 import { useState } from "react";
 import { DashboardLayout } from "@/components/layout/DashboardLayout";
 import { RightPane, LeftPane, BudgetAppHeaderCard, ModernSimpleInput } from "@/components";
@@ -8,8 +8,7 @@ import { useTheme } from "@/hooks/use-theme";
 import { exportCategoriesToExcelWithStyle } from "@/utils/exportToExcel";
 import { cn } from "@/lib/utils";
 import { exportCategoriesToPDF } from "@/utils/exportCategoriesToPdf";
-
-ChartJS.register(ArcElement, Tooltip, Legend);
+import { Button } from "@/components/ui/button";
 
 const BudgetPage = () => {
   const { theme } = useTheme();
@@ -110,13 +109,16 @@ const BudgetPage = () => {
                   />
                 </div>
                 <div className="flex justify-end gap-2 pt-2">
-                  <button
+                  <Button
+                    type="button"
+                    variant="outline"
                     onClick={() => setShowAddCategoryModal(false)}
-                    className="text-sm px-4 py-2 rounded-md border dark:border-neutral-600 dark:text-neutral-300"
                   >
                     Cancel
-                  </button>
-                  <button onClick={handleAddCategory}>Add</button>
+                  </Button>
+                  <Button type="button" onClick={handleAddCategory}>
+                    Add Category
+                  </Button>
                 </div>
               </div>
             </div>

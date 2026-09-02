@@ -1,27 +1,16 @@
 import React, { useEffect, useRef, useId } from 'react'
 import PropTypes from 'prop-types'
 
-function ConfirmDeleteModal({
-  isOpen,
-  onClose,
-  onConfirm,
-  title = 'Confirm Deletion',
-  message = 'Are you sure? This action cannot be undone.',
-  confirmText = 'Delete',
-  cancelText = 'Cancel',
-  isDangerous = true
-}) {
+function InstructionModal({ isOpen, onClose, title, steps }) {
   const modalRef = useRef(null)
   const triggerRef = useRef(null)
   const onCloseRef = useRef(onClose)
-  const onConfirmRef = useRef(onConfirm)
   const titleId = useId()
 
-  // Keep refs updated without triggering effect re-runs
+  // Keep onClose ref updated without triggering effect re-runs
   useEffect(() => {
     onCloseRef.current = onClose
-    onConfirmRef.current = onConfirm
-  }, [onClose, onConfirm])
+  }, [onClose])
 
   // Handle all modal behavior in a single effect
   useEffect(() => {
@@ -35,20 +24,15 @@ function ConfirmDeleteModal({
       triggerRef.current = document.activeElement
     }
 
-    // Get all focusable elements (buttons)
+    // Get all focusable elements
     const focusableElements = modal.querySelectorAll(
       'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
     )
     const firstElement = focusableElements[0]
     const lastElement = focusableElements[focusableElements.length - 1]
 
-    // Focus cancel button first for safety
-    const cancelButton = modal.querySelector('.confirm-cancel')
-    if (cancelButton) {
-      cancelButton.focus()
-    } else {
-      firstElement?.focus()
-    }
+    // Focus first element when modal opens
+    firstElement?.focus()
 
     // Prevent body scroll
     document.body.style.overflow = 'hidden'
@@ -102,54 +86,56 @@ function ConfirmDeleteModal({
       aria-labelledby={titleId}
       onClick={handleOverlayClick}
     >
-      <div className="modal confirm-delete-modal" ref={modalRef}>
+      <div className="modal" ref={modalRef}>
         <div className="modal-header">
           <h3 id={titleId}>{title}</h3>
           <button
             type="button"
             className="modal-close"
             onClick={onClose}
-            aria-label="Close confirmation"
+            aria-label="Close instructions"
           >
             ×
           </button>
         </div>
         <div className="modal-body">
-          <p>{message}</p>
-        </div>
-        <div className="modal-footer">
-          <button
-            type="button"
-            className="confirm-cancel"
-            onClick={onClose}
-          >
-            {cancelText}
-          </button>
-          <button
-            type="button"
-            className={`confirm-action ${isDangerous ? 'danger' : ''}`}
-            onClick={() => {
-              onConfirmRef.current()
-              onClose()
-            }}
-          >
-            {confirmText}
-          </button>
+          <ol className="pdf-instructions">
+            {steps.map((step, index) => (
+              <li key={index}>
+                <p dangerouslySetInnerHTML={{ __html: step.text }} />
+                {step.image && (
+                  <img
+                    src={step.image}
+                    alt={step.altText}
+                    className="instruction-img"
+                    loading="lazy"
+                    onError={(e) => {
+                      e.target.style.display = 'none'
+                      console.warn(`Failed to load image: ${step.altText}`)
+                    }}
+                  />
+                )}
+              </li>
+            ))}
+          </ol>
         </div>
       </div>
     </div>
   )
 }
 
-ConfirmDeleteModal.propTypes = {
+InstructionModal.propTypes = {
   isOpen: PropTypes.bool.isRequired,
   onClose: PropTypes.func.isRequired,
-  onConfirm: PropTypes.func.isRequired,
-  title: PropTypes.string,
-  message: PropTypes.string,
-  confirmText: PropTypes.string,
-  cancelText: PropTypes.string,
-  isDangerous: PropTypes.bool
+  title: PropTypes.string.isRequired,
+  steps: PropTypes.arrayOf(
+    PropTypes.shape({
+      text: PropTypes.string.isRequired,
+      image: PropTypes.string,
+      altText: PropTypes.string
+    })
+  ).isRequired
 }
 
-export default ConfirmDeleteModal
+export default InstructionModal
+

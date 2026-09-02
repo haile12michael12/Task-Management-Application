@@ -11,7 +11,7 @@ import { Button } from '@/components/ui/button';
 import { HelpCircle } from 'lucide-react';
 import './TransactionParser.css';
 
-const TransactionParser = () => {
+export const TransactionParser: React.FC = () => {
   const [showHowItWorks, setShowHowItWorks] = useState(false);
   const { t } = useLanguage();
   const {
@@ -108,3 +108,4 @@ const TransactionParser = () => {
 };
 
 export default TransactionParser;
+

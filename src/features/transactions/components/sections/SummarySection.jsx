@@ -1,5 +1,5 @@
 import React from 'react'
-import { formatCurrency, getCategoryClassName } from '../../../utils/formatters'
+import { formatCurrency, getCategoryClassName } from '@/utils/formatters'
 import { useLanguage } from '@/hooks/use-language'
 
 function SummarySection({ summary, selectedCategory, setSelectedCategory }) {
@@ -44,3 +44,4 @@ function SummarySection({ summary, selectedCategory, setSelectedCategory }) {
 }
 
 export default React.memo(SummarySection)
+

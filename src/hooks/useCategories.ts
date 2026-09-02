@@ -10,9 +10,17 @@ export function useCategories() {
     subIndex: number,
     value: string,
   ) => {
-    const updated = [...categories];
-    updated[catIndex].subcategories[subIndex].value = value;
-    setCategories(updated);
+    setCategories((prev) =>
+      prev.map((cat, cIdx) => {
+        if (cIdx !== catIndex) return cat;
+        return {
+          ...cat,
+          subcategories: cat.subcategories.map((sub, sIdx) =>
+            sIdx === subIndex ? { ...sub, value } : sub
+          ),
+        };
+      })
+    );
   };
 
   const handleSubcategoryLabelChange = (
@@ -20,31 +28,50 @@ export function useCategories() {
     subIndex: number,
     label: string,
   ) => {
-    const updated = [...categories];
-    updated[catIndex].subcategories[subIndex].label = label;
-    setCategories(updated);
+    setCategories((prev) =>
+      prev.map((cat, cIdx) => {
+        if (cIdx !== catIndex) return cat;
+        return {
+          ...cat,
+          subcategories: cat.subcategories.map((sub, sIdx) =>
+            sIdx === subIndex ? { ...sub, label } : sub
+          ),
+        };
+      })
+    );
   };
 
   const addSubcategory = (catIndex: number) => {
-    const updated = [...categories];
-    updated[catIndex].subcategories.push({ label: "", value: "" });
-    setCategories(updated);
+    setCategories((prev) =>
+      prev.map((cat, cIdx) => {
+        if (cIdx !== catIndex) return cat;
+        return {
+          ...cat,
+          subcategories: [...cat.subcategories, { label: "", value: "" }],
+        };
+      })
+    );
   };
 
   const deleteSubcategory = (catIndex: number, subIndex: number) => {
-    const updated = [...categories];
-    updated[catIndex].subcategories.splice(subIndex, 1);
-    setCategories(updated);
+    setCategories((prev) =>
+      prev.map((cat, cIdx) => {
+        if (cIdx !== catIndex) return cat;
+        return {
+          ...cat,
+          subcategories: cat.subcategories.filter((_, sIdx) => sIdx !== subIndex),
+        };
+      })
+    );
   };
 
   const deleteCategory = (index: number) => {
-    const updated = [...categories];
-    updated.splice(index, 1);
-    setCategories(updated);
+    setCategories((prev) => prev.filter((_, cIdx) => cIdx !== index));
   };
 
   const addCategory = (title: string) => {
-    const newCategory = {
+    if (!title || !title.trim()) return;
+    const newCategory: Category = {
       title: title.trim(),
       subcategories: [],
     };
@@ -63,3 +90,5 @@ export function useCategories() {
     deleteCategory,
   };
 }
+
+export default useCategories;

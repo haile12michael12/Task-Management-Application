@@ -1,6 +1,6 @@
 import React from 'react';
 import { DashboardLayout } from "@/components/layout/DashboardLayout";
-import TransactionParser from "@/components/transaction-parser/TransactionParser";
+import TransactionParser from "../components/TransactionParser";
 
 const TransactionsPage = () => {
   return (

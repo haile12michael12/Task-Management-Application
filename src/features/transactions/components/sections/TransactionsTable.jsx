@@ -1,7 +1,7 @@
 import React from 'react'
-import { ALL_CATEGORIES } from '../../../utils/storage'
-import { formatCurrency, formatDate, getCategoryClassName } from '../../../utils/formatters'
-import SortHeader from '../components/SortHeader'
+import { ALL_CATEGORIES } from '@/utils/storage'
+import { formatCurrency, formatDate, getCategoryClassName } from '@/utils/formatters'
+import SortHeader from '../SortHeader'
 import { useLanguage } from '@/hooks/use-language'
 
 function TransactionsTable({
@@ -98,3 +98,4 @@ function TransactionsTable({
 }
 
 export default React.memo(TransactionsTable)
+

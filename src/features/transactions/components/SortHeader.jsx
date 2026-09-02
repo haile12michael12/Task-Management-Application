@@ -29,3 +29,4 @@ const SortHeader = React.memo(({ field, label, sortField, sortDirection, onSort 
 SortHeader.displayName = 'SortHeader'
 
 export default SortHeader
+

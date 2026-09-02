@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useId } from 'react'
 import PropTypes from 'prop-types'
-import privacyDiagram from '../../../assets/privacy-diagram.png'
+import privacyDiagram from '@/assets/privacy-diagram.png'
 import { useLanguage } from '@/hooks/use-language'
 
 function HowItWorksModal({ isOpen, onClose }) {
@@ -167,3 +167,4 @@ HowItWorksModal.propTypes = {
 }
 
 export default HowItWorksModal
+

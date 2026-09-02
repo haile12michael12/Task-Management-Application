@@ -53,3 +53,4 @@ function FiltersSection({
 }
 
 export default React.memo(FiltersSection)
+

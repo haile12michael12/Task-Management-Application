@@ -1,7 +1,7 @@
 import React, { useState, useCallback } from 'react'
 import PropTypes from 'prop-types'
 import InstructionModal from '../modals/InstructionModal'
-import { HELP_CONTENT, UPLOAD_LABELS } from '../../../constants/helpContent'
+import { HELP_CONTENT, UPLOAD_LABELS } from '@/constants/helpContent'
 import { useLanguage } from '@/hooks/use-language'
 
 function UploadSection({
@@ -122,3 +122,4 @@ UploadSection.propTypes = {
 }
 
 export default React.memo(UploadSection)
+

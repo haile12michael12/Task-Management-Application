@@ -1,7 +1,5 @@
-"use client";
-
+import "chart.js/auto";
 import { Doughnut } from "react-chartjs-2";
-import { useTheme } from "@/hooks/use-theme";
 import { MainMenusCompactCard } from "./gradient-card-compact";
 import chroma from "chroma-js";
 

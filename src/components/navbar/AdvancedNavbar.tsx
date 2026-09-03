@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { Link, NavLink, useLocation } from 'react-router-dom';
 import { 
   Menu, 
   X, 
@@ -58,20 +58,19 @@ const AdvancedNavbar: React.FC<{ variant?: NavbarVariant }> = ({ variant = 'adva
   ];
 
   const productItems = [
-    { name: 'Budget Tracker', to: '/budgets', description: 'Track your expenses and budgets' },
     { name: 'Transaction Parser', to: '/transactions', description: 'Import and analyze transactions' },
     { name: 'Statement Import', to: '/import', description: 'Upload PDF & CSV statements' },
     { name: 'Financial Reports', to: '/reports', description: 'Generate financial reports & exports' },
   ];
 
-  const Container: React.ElementType = variant === 'advanced' ? 'header' : 'nav';
+  const Container: React.ElementType = variant === 'advanced' ? 'header' : 'div';
   const containerClass = variant === 'advanced'
     ? cn(
         'fixed top-0 left-0 right-0 z-50 transition-all duration-300',
         'bg-background/80 backdrop-blur-md border-b border-border/50',
         isScrolled ? 'py-2 shadow-sm' : 'py-4'
       )
-    : cn('bg-background border-b border-border/50 sticky top-0 z-40');
+    : cn('bg-background border-b border-border/50 sticky top-0 z-50');
 
   return (
     <Container className={containerClass}>
@@ -93,23 +92,22 @@ const AdvancedNavbar: React.FC<{ variant?: NavbarVariant }> = ({ variant = 'adva
           <nav className="hidden md:flex items-center space-x-1">
             {navItems.map((item) => {
               const Icon = item.icon;
-              const isActive = location.pathname === item.to;
               
               return (
-                <Link
+                <NavLink
                   key={item.to}
                   to={item.to}
-                  className={cn(
-                    'flex items-center px-3 py-2 rounded-lg text-sm font-medium transition-all duration-200',
-                    'hover:bg-accent/50 hover:text-accent-foreground',
+                  className={({ isActive }) => cn(
+                    'flex items-center px-3 py-2 rounded-lg text-sm font-medium transition-all duration-200 cursor-pointer',
+                    'hover:bg-accent hover:text-accent-foreground',
                     isActive 
-                      ? 'bg-accent text-accent-foreground' 
+                      ? 'bg-accent text-accent-foreground font-semibold shadow-xs' 
                       : 'text-foreground/80'
                   )}
                 >
-                  <Icon className="w-4 h-4 mr-2" />
-                  {item.name}
-                </Link>
+                  <Icon className="w-4 h-4 mr-2 shrink-0" />
+                  <span>{item.name}</span>
+                </NavLink>
               );
             })}
 
@@ -255,24 +253,23 @@ const AdvancedNavbar: React.FC<{ variant?: NavbarVariant }> = ({ variant = 'adva
             <div className="flex flex-col space-y-2">
               {navItems.map((item) => {
                 const Icon = item.icon;
-                const isActive = location.pathname === item.to;
                 
                 return (
-                  <Link
+                  <NavLink
                     key={item.to}
                     to={item.to}
-                    className={cn(
-                      'flex items-center px-3 py-2 rounded-lg text-sm font-medium',
+                    onClick={() => setIsMobileMenuOpen(false)}
+                    className={({ isActive }) => cn(
+                      'flex items-center px-3 py-2 rounded-lg text-sm font-medium transition-colors',
                       'hover:bg-accent/50 hover:text-accent-foreground',
                       isActive 
-                        ? 'bg-accent text-accent-foreground' 
+                        ? 'bg-accent text-accent-foreground font-semibold' 
                         : 'text-foreground/80'
                     )}
-                    onClick={() => setIsMobileMenuOpen(false)}
                   >
-                    <Icon className="w-4 h-4 mr-2" />
-                    {item.name}
-                  </Link>
+                    <Icon className="w-4 h-4 mr-2 shrink-0" />
+                    <span>{item.name}</span>
+                  </NavLink>
                 );
               })}
 
